@@ -1,0 +1,21 @@
+.layout {
+  min-height: 100dvh;
+  background: var(--color-surface);
+}
+
+.content {
+  padding-top: var(--header-height);
+  padding-bottom: calc(var(--nav-height) + var(--space-md));
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+  min-height: 100dvh;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding-left: calc(var(--rail-width, 240px) + var(--margin-desktop, 2.5rem));
+    padding-right: var(--margin-desktop, 2.5rem);
+    padding-bottom: var(--space-xl);
+    max-width: 1280px;
+  }
+}

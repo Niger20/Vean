@@ -1,0 +1,20 @@
+{
+  "name": "vean",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Vean — generador de outfits. Orquestacion de desarrollo para api/ y app/, cada una con su propio package.json.",
+  "scripts": {
+    "install:all": "npm install --prefix api && npm install --prefix app",
+    "dev": "concurrently -n api,worker,app -c blue,magenta,green \"npm run dev --prefix api\" \"npm run dev:worker --prefix api\" \"npm run dev --prefix app\"",
+    "build:app": "npm run build --prefix app",
+    "build:api": "npm run build --prefix api",
+    "build": "npm run build:app && npm run sync:public && npm run build:api",
+    "sync:public": "node scripts/sync-public.js",
+    "start": "npm run start --prefix api",
+    "start:worker": "npm run start:worker --prefix api",
+    "test": "npm run test --prefix api"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}

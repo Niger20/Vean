@@ -1,0 +1,35 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - api/.env
+    environment:
+      VISION_SERVICE_URL: http://vision:8000
+    depends_on:
+      - vision
+    # Si tu contenedor de Postgres vive en otra red de Docker, conectalo aqui
+    # con `docker network connect` o agrega esa red como "external" abajo.
+
+  worker:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    command: ["node", "dist/worker.js"]
+    env_file:
+      - api/.env
+    environment:
+      VISION_SERVICE_URL: http://vision:8000
+    depends_on:
+      - vision
+
+  vision:
+    build:
+      context: services/vision
+    ports:
+      - "8000:8000"
+    environment:
+      REMBG_MODEL: isnet-general-use

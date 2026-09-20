@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Clima {
+  CALOR
+  LLUVIA
+  FRESCO
+}
+
+enum EstadoPrenda {
+  UPLOADING
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum Patron {
+  LISO
+  RAYA
+  CUADRO
+  ESTAMPADO
+}
+
+enum Ocasion {
+  CASA
+  TRABAJO
+  ESTUDIO
+  SALIDA
+  FORMAL
+  DEPORTE
+}
+
+enum SenalFeedback {
+  LIKE
+  DISLIKE
+  GUARDADO
+  USADO
+  OMITIDO
+  REGENERADO
+}
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  correo       String   @unique
+  passwordhash String
+  nombre       String
+  creadoen     DateTime @default(now())
+
+  prendas     Prenda[]
+  outfits     Outfit[]
+  preferencia Preferencia?
+
+  @@map("usuarios")
+}
+
+model Categoria {
+  id          Int    @id @default(autoincrement())
+  slug        String @unique
+  capa        Int
+  obligatoria Boolean
+
+  subcategorias Subcategoria[]
+
+  @@map("categorias")
+}
+
+model Subcategoria {
+  id                Int     @id @default(autoincrement())
+  categoriaid       Int
+  slug              String
+  formalidaddefecto Int
+  climasdefecto     Clima[]
+
+  categoria Categoria @relation(fields: [categoriaid], references: [id])
+  prendas   Prenda[]
+
+  @@map("subcategorias")
+}
+
+model Prenda {
+  id             Int          @id @default(autoincrement())
+  usuarioid      Int
+  subcategoriaid Int
+  estado         EstadoPrenda @default(PROCESSING)
+
+  objectkeyoriginal String
+  objectkeycutout   String?
+  objectkeythumb    String?
+
+  colorprimariolab   Float[]
+  colorprimariohsl   Float[]
+  colorsecundariolab Float[]
+  esneutro           Boolean?
+  patron             Patron?
+  formalidad         Int?
+  climas             Clima[]
+  material           String?
+
+  calidadrecorte  Float?
+  origenatributos Json?
+
+  vecesusada  Int       @default(0)
+  ultimouso   DateTime?
+  archivada   Boolean   @default(false)
+  eliminadaen DateTime?
+  creadaen    DateTime  @default(now())
+
+  usuario      Usuario      @relation(fields: [usuarioid], references: [id])
+  subcategoria Subcategoria @relation(fields: [subcategoriaid], references: [id])
+  outfitItems  OutfitItem[]
+
+  @@index([usuarioid, subcategoriaid])
+  @@index([usuarioid, ultimouso])
+  @@map("prendas")
+}
+
+model Outfit {
+  id                 Int      @id @default(autoincrement())
+  usuarioid          Int
+  ocasion            Ocasion
+  clima              Clima
+  puntaje            Float
+  desglose           Json
+  objectkeycomposite String?
+  creadoen           DateTime @default(now())
+
+  usuario  Usuario          @relation(fields: [usuarioid], references: [id])
+  items    OutfitItem[]
+  feedback OutfitFeedback[]
+
+  @@index([usuarioid, creadoen])
+  @@map("outfits")
+}
+
+model OutfitItem {
+  outfitid Int
+  prendaid Int
+  slot     String
+
+  outfit Outfit @relation(fields: [outfitid], references: [id])
+  prenda Prenda @relation(fields: [prendaid], references: [id])
+
+  @@id([outfitid, prendaid])
+  @@map("outfit_items")
+}
+
+model Preferencia {
+  usuarioid      Int      @id
+  pesos          Json
+  coloresvetados Json
+  paresvetados   Json
+  perfilestilo   String[]
+  actualizadoen  DateTime @updatedAt
+
+  usuario Usuario @relation(fields: [usuarioid], references: [id])
+
+  @@map("preferencias")
+}
+
+model OutfitFeedback {
+  id        BigInt        @id @default(autoincrement())
+  usuarioid Int
+  outfitid  Int
+  senal     SenalFeedback
+  creadoen  DateTime      @default(now())
+
+  outfit Outfit @relation(fields: [outfitid], references: [id])
+
+  @@index([usuarioid, creadoen])
+  @@map("outfit_feedback")
+}

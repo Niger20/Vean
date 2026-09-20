@@ -1,0 +1,133 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background: var(--color-surface-container-lowest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-md);
+}
+
+.expandible {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+
+.puntaje {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: var(--text-label-md);
+}
+
+.botonExpandir {
+  position: absolute;
+  top: 0;
+  right: 40px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container);
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.botonExpandir :global(.material-symbols-outlined) {
+  font-size: 16px;
+}
+
+.prendas {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-right: 80px;
+}
+
+.prendaSlot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 0 0 auto;
+  width: 84px;
+}
+
+.prendaImg {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs);
+}
+
+.prendaLabel {
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-secondary);
+}
+
+.explicacion {
+  font: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  margin: 0;
+}
+
+.acciones {
+  display: flex;
+  gap: var(--space-xs);
+  border-top: 1px solid var(--color-border-hairline);
+  padding-top: var(--space-sm);
+}
+
+.accionBoton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: var(--radius-md);
+  color: var(--color-secondary);
+}
+
+.accionBoton:disabled {
+  opacity: 0.5;
+}
+
+.accionActiva {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
