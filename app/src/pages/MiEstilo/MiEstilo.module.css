@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.heading {
+  font: var(--text-headline-lg);
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.secciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.estado {
+  text-align: center;
+  padding: var(--space-xl) 0;
+  color: var(--color-secondary);
+}
+
+.error {
+  color: var(--color-error);
+  font: var(--text-body-sm);
+}

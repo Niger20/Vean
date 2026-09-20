@@ -1,0 +1,87 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.progreso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.progresoTexto {
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-secondary);
+}
+
+.barra {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-dim);
+  overflow: hidden;
+}
+
+.barraRelleno {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.2s;
+}
+
+.pregunta {
+  font: var(--text-headline-md);
+  color: var(--color-primary);
+  margin: 0;
+  text-align: center;
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-hairline);
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-sm);
+}
+
+.tarjeta:disabled {
+  opacity: 0.6;
+}
+
+.tarjetaEtiqueta {
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--text-label-md);
+}
+
+.prendas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.prendaImg {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs);
+}

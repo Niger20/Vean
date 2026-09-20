@@ -1,0 +1,326 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-surface-container-low);
+  border-top: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding-bottom: var(--space-lg);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--margin) var(--space-xs);
+}
+
+.handle {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-outline-variant);
+  margin: 0 auto;
+}
+
+.closeButton {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.closeButton :global(.material-symbols-outlined) {
+  font-size: 16px;
+}
+
+.header {
+  text-align: center;
+  padding: var(--space-xs) var(--margin) var(--space-md);
+}
+
+.title {
+  font: var(--text-headline-md);
+  color: var(--color-primary);
+  margin: 0 0 2px;
+}
+
+.subtitle {
+  font: var(--text-body-sm);
+  color: var(--color-on-surface-variant);
+  margin: 0;
+}
+
+.comparativa {
+  margin: 0 var(--margin) var(--space-md);
+  background: var(--color-surface-container);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.comparativaLado {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+  min-width: 0;
+}
+
+.comparativaLadoDerecho {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.swatchChica {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-hairline);
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.comparativaEtiqueta {
+  display: block;
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+}
+
+.comparativaEtiquetaActiva {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.comparativaValor {
+  font: var(--text-body-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comparativaFlecha {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-highest);
+  color: var(--color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.comparativaFlecha :global(.material-symbols-outlined) {
+  font-size: 13px;
+}
+
+.wheelWrap {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--margin) var(--space-md);
+}
+
+.wheel {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.wheelOverlayLight {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.3) 55%, transparent 90%);
+  pointer-events: none;
+}
+
+.wheelOverlayDark {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 65%, rgba(0, 0, 0, 0.5) 100%);
+  pointer-events: none;
+}
+
+.pip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  margin-left: -11px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 8px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pipCenter {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.shadeRow {
+  padding: 0 var(--margin) var(--space-md);
+}
+
+.shadeLabels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: var(--text-label-sm);
+  color: var(--color-on-surface-variant);
+  margin-bottom: 6px;
+}
+
+.shadeLabels span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shadeLabels :global(.material-symbols-outlined) {
+  font-size: 13px;
+}
+
+.rangeInput {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.presetsRow {
+  padding: 0 var(--margin) var(--space-lg);
+}
+
+.presetsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.presetsTitle {
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-on-surface-variant);
+}
+
+.presetsHint {
+  font: var(--text-body-sm);
+  color: var(--color-text-muted);
+}
+
+.presetsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-xs);
+}
+
+.presetSwatch {
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.presetSwatch:active {
+  transform: scale(0.95);
+}
+
+.presetSwatchActivo {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.presetLabel {
+  font: var(--text-label-sm);
+  font-size: 9px;
+}
+
+.actions {
+  padding: 0 var(--margin);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.resetButton,
+.applyButton {
+  flex: 1;
+  height: 46px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font: var(--text-label-md);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.resetButton {
+  background: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+}
+
+.applyButton {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.applyButton:active,
+.resetButton:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    align-items: center;
+  }
+
+  .sheet {
+    border-radius: var(--radius-lg);
+  }
+}

@@ -1,0 +1,104 @@
+.screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--margin);
+  background: var(--color-surface);
+}
+
+.logo {
+  color: var(--color-primary);
+  margin-bottom: var(--space-xl);
+}
+
+.card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.tabs {
+  display: flex;
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs);
+  background: var(--color-tag-bg);
+}
+
+.tab {
+  flex: 1;
+  padding: var(--space-sm) 0;
+  text-align: center;
+  font: var(--text-label-md);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.tabActive {
+  background: var(--color-canvas-white);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.label {
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text-muted);
+}
+
+.input {
+  height: 48px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-canvas-white);
+  color: var(--color-on-surface);
+  font: var(--text-body-md);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.submit {
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: var(--text-label-md);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.submit:disabled {
+  opacity: 0.5;
+}
+
+.submit:active {
+  transform: scale(0.99);
+}
+
+.error {
+  color: var(--color-error);
+  font: var(--text-body-sm);
+}

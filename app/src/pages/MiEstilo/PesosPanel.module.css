@@ -1,0 +1,124 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.titulo {
+  font: var(--text-headline-md);
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.enlace {
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.fila {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filaEncabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filaEtiqueta {
+  font: var(--text-body-sm);
+  color: var(--color-on-surface);
+}
+
+.filaValor {
+  font: var(--text-label-md);
+  color: var(--color-primary);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.vetos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  background: var(--color-tag-bg);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.vetosTitulo {
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+}
+
+.vetosLista {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.vetoChip {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-hairline);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.reiniciarButton {
+  width: 33%;
+  height: 46px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-hairline);
+  background: var(--color-surface-container);
+  color: var(--color-secondary);
+  font: var(--text-label-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.reiniciarButton:disabled {
+  opacity: 0.5;
+}
+
+.guardarButton {
+  flex: 1;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: var(--text-label-md);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.guardarButton:disabled {
+  opacity: 0.5;
+}
