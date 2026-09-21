@@ -1,5 +1,5 @@
 import express, { Router } from 'express';
-import { localDiskStorage } from '../../infrastructure/storage/local-disk.storage.impl';
+import { localDiskStorage } from '../../infrastructure/storage';
 
 export class UploadsRoutes {
   static get routes(): Router {

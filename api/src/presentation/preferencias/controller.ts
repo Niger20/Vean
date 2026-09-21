@@ -1,21 +1,25 @@
 import { Request, Response } from 'express';
-import { ActualizarPesosDto } from '../../domain/dtos/preferencia/actualizar-pesos.dto';
-import { ElegirOnboardingDto } from '../../domain/dtos/preferencia/elegir-onboarding.dto';
-import { EstablecerPerfilDto } from '../../domain/dtos/preferencia/establecer-perfil.dto';
-import { VetoParDto } from '../../domain/dtos/preferencia/veto-par.dto';
-import { VetoPar } from '../../domain/entitites/preferencia.entity';
-import { CategoriaRepository } from '../../domain/repositories/categoria.repository';
-import { PreferenciaRepository } from '../../domain/repositories/preferencia.repository';
-import { PrendaRepository } from '../../domain/repositories/prenda.repository';
-import { ObjectStorage } from '../../domain/services/object-storage';
-import { ActualizarPesosManual } from '../../domain/use-cases/preferencia/actualizar-pesos-manual';
-import { AgregarVetoPar } from '../../domain/use-cases/preferencia/agregar-veto-par';
-import { EstablecerPerfil } from '../../domain/use-cases/preferencia/establecer-perfil';
-import { GenerarParOnboarding, OpcionOnboarding } from '../../domain/use-cases/preferencia/generar-par-onboarding';
-import { GetPreferencia } from '../../domain/use-cases/preferencia/get-preferencia';
-import { QuitarVetoPar } from '../../domain/use-cases/preferencia/quitar-veto-par';
-import { RegistrarEleccionOnboarding } from '../../domain/use-cases/preferencia/registrar-eleccion-onboarding';
-import { ReiniciarPesos } from '../../domain/use-cases/preferencia/reiniciar-pesos';
+import {
+  ActualizarPesosDto,
+  ElegirOnboardingDto,
+  EstablecerPerfilDto,
+  VetoParDto,
+} from '../../domain/dtos/preferencia';
+import { VetoPar } from '../../domain/entitites';
+import { CategoriaRepository, PreferenciaRepository, PrendaRepository } from '../../domain/repositories';
+import { ObjectStorage } from '../../domain/services';
+import {
+  ActualizarPesosManual,
+  AgregarVetoPar,
+  EstablecerPerfil,
+  GenerarParOnboarding,
+  GetPreferencia,
+  OpcionOnboarding,
+  QuitarVetoPar,
+  RegistrarEleccionOnboarding,
+  ReiniciarPesos,
+} from '../../domain/use-cases/preferencia';
+import { handleError } from '../shared';
 
 export class PreferenciasController {
   constructor(
@@ -63,7 +67,7 @@ export class PreferenciasController {
         paresvetadosDetalle: await this.hidratarVetos(preferencia.paresvetados),
       }))
       .then((result) => res.json(result))
-      .catch((err) => res.status(500).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   establecerPerfil = (req: Request, res: Response) => {
@@ -73,7 +77,7 @@ export class PreferenciasController {
     new EstablecerPerfil(this.preferenciaRepository)
       .execute(req.body.user.id, dto!)
       .then((preferencia) => res.json(preferencia))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   actualizarPesos = (req: Request, res: Response) => {
@@ -83,14 +87,14 @@ export class PreferenciasController {
     new ActualizarPesosManual(this.preferenciaRepository)
       .execute(req.body.user.id, dto!)
       .then((preferencia) => res.json(preferencia))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   reiniciar = (req: Request, res: Response) => {
     new ReiniciarPesos(this.preferenciaRepository)
       .execute(req.body.user.id)
       .then((preferencia) => res.json(preferencia))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   generarParOnboarding = (req: Request, res: Response) => {
@@ -101,7 +105,7 @@ export class PreferenciasController {
       .execute(req.body.user.id, excluidos)
       .then(async (par) => ({ a: await this.hidratarOpcion(par.a), b: await this.hidratarOpcion(par.b) }))
       .then((result) => res.json(result))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   registrarEleccionOnboarding = (req: Request, res: Response) => {
@@ -111,7 +115,7 @@ export class PreferenciasController {
     new RegistrarEleccionOnboarding(this.preferenciaRepository)
       .execute(req.body.user.id, dto!)
       .then((preferencia) => res.json(preferencia))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   agregarVeto = (req: Request, res: Response) => {
@@ -125,7 +129,7 @@ export class PreferenciasController {
         paresvetadosDetalle: await this.hidratarVetos(preferencia.paresvetados),
       }))
       .then((result) => res.json(result))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   quitarVeto = (req: Request, res: Response) => {
@@ -139,6 +143,6 @@ export class PreferenciasController {
         paresvetadosDetalle: await this.hidratarVetos(preferencia.paresvetados),
       }))
       .then((result) => res.json(result))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 }

@@ -1,4 +1,4 @@
-import { PERFILES_ESTILO, PerfilEstilo } from '../../entitites/preferencia.entity';
+import { PERFILES_ESTILO, PerfilEstilo } from '../../enums';
 
 export class EstablecerPerfilDto {
   private constructor(public readonly perfiles: PerfilEstilo[]) {}

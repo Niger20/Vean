@@ -1,4 +1,4 @@
-import { Pesos } from '../../../entitites/preferencia.entity';
+import { Pesos } from '../../../entitites';
 import {
   ajusteOcasion,
   aptitudClima,

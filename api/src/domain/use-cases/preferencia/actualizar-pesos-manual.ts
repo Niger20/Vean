@@ -1,6 +1,7 @@
-import { ActualizarPesosDto } from '../../dtos/preferencia/actualizar-pesos.dto';
-import { clipYRenormalizar, PreferenciaEntity } from '../../entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
+import { ActualizarPesosDto } from '../../dtos/preferencia';
+import { PreferenciaEntity } from '../../entitites';
+import { PreferenciaRepository } from '../../repositories';
+import { clipYRenormalizar } from './pesos';
 
 export class ActualizarPesosManual {
   constructor(private readonly preferenciaRepository: PreferenciaRepository) {}

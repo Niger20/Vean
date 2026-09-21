@@ -1,6 +1,6 @@
 import sharp from 'sharp';
-import { OutfitRenderer, PrendaParaRenderizar } from '../../domain/services/outfit-renderer';
-import { hslToRgb } from '../../domain/utils/color-math';
+import { OutfitRenderer, PrendaParaRenderizar } from '../../domain/services';
+import { hslToRgb } from '../../domain/utils';
 
 const CANVAS_ANCHO = 1080;
 const CANVAS_ALTO = 1350;

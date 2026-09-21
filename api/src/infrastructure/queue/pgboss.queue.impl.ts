@@ -1,7 +1,6 @@
 import { PgBoss } from 'pg-boss';
-import { JobQueue } from '../../domain/services/job-queue';
-import { envs } from '../../config/envs';
-import { logger } from '../../config/logger';
+import { JobQueue } from '../../domain/services';
+import { envs, logger } from '../../config';
 
 export class PgBossQueue implements JobQueue {
   readonly name = 'pg-boss';

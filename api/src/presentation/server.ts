@@ -1,10 +1,7 @@
 import express, { Router } from 'express';
 import path from 'node:path';
-import cors from 'cors';
-import helmet from 'helmet';
-import { rateLimit } from 'express-rate-limit';
 import pinoHttp from 'pino-http';
-import { logger } from '../config/logger';
+import { CorsAdapter, HelmetAdapter, logger, RateLimitAdapter } from '../config';
 
 interface ServerOptions {
   port: number;
@@ -26,16 +23,16 @@ export class Server {
   }
 
   async start() {
+    // Confiar en el primer proxy (balanceador de Railway) para que
+    // express-rate-limit identifique la IP real via X-Forwarded-For.
     this.app.set('trust proxy', 1);
-    this.app.use(helmet());
-    this.app.use(cors());
-    this.app.use(express.json());
-    this.app.use(pinoHttp({ logger }));
 
-    this.app.use(
-      '/api/auth/login',
-      rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false }),
-    );
+    this.app.use(HelmetAdapter.middleware);
+    this.app.use(CorsAdapter.middleware);
+    this.app.use('/api/auth/login', RateLimitAdapter.authLimiter);
+
+    this.app.use(express.json({ limit: '1mb' }));
+    this.app.use(pinoHttp({ logger }));
 
     this.app.use(this.routes);
 

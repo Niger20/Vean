@@ -1,10 +1,8 @@
-import { RegistrarFeedbackDto } from '../../dtos/outfit/registrar-feedback.dto';
-import { PrendaEntity } from '../../entitites/prenda.entity';
-import { OutfitRepository } from '../../repositories/outfit.repository';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { actualizarPesos } from './scoring/aprendizaje';
-import { registrarDescarte } from './scoring/colores-vetados';
+import { RegistrarFeedbackDto } from '../../dtos/outfit';
+import { PrendaEntity } from '../../entitites';
+import { CustomError } from '../../errors';
+import { OutfitRepository, PreferenciaRepository, PrendaRepository } from '../../repositories';
+import { actualizarPesos, registrarDescarte } from './scoring';
 
 // Salvaguarda: un tope de actualizaciones por dia evita que una tarde de
 // descartes destruya el perfil de un usuario.
@@ -24,7 +22,7 @@ export class RegistrarFeedback implements RegistrarFeedbackUseCase {
 
   async execute(outfitid: number, usuarioid: number, dto: RegistrarFeedbackDto): Promise<void> {
     const outfit = await this.outfitRepository.getById(outfitid, usuarioid);
-    if (!outfit) throw new Error('Outfit no encontrado');
+    if (!outfit) throw CustomError.notFound('Outfit no encontrado');
 
     await this.outfitRepository.registrarFeedback(outfitid, usuarioid, dto.senal);
 

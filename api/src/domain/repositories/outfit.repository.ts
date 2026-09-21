@@ -1,5 +1,5 @@
-import { CrearOutfitProps } from '../datasources/outfit.datasource';
-import { OutfitEntity } from '../entitites/outfit.entity';
+import { CrearOutfitProps } from '../datasources';
+import { OutfitEntity } from '../entitites';
 import { SenalFeedback } from '../enums';
 
 export abstract class OutfitRepository {

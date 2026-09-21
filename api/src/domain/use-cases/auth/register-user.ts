@@ -1,7 +1,7 @@
-import { BcryptAdapter } from '../../../config/bcrypt.adapter';
-import { JwtAdapter } from '../../../config/jwt.adapter';
-import { RegisterUserDto } from '../../dtos/auth/register-user.dto';
-import { UsuarioRepository } from '../../repositories/usuario.repository';
+import { BcryptAdapter, JwtAdapter } from '../../../config';
+import { RegisterUserDto } from '../../dtos/auth';
+import { CustomError } from '../../errors';
+import { UsuarioRepository } from '../../repositories';
 
 export interface AuthResult {
   token: string;
@@ -17,13 +17,13 @@ export class RegisterUser implements RegisterUserUseCase {
 
   async execute(dto: RegisterUserDto): Promise<AuthResult> {
     const existente = await this.usuarioRepository.findByCorreo(dto.correo);
-    if (existente) throw new Error('Ya existe una cuenta con ese correo');
+    if (existente) throw CustomError.badRequest('Ya existe una cuenta con ese correo');
 
     const passwordhash = BcryptAdapter.hash(dto.password);
     const usuario = await this.usuarioRepository.create(dto, passwordhash);
 
     const token = await JwtAdapter.generateToken({ id: usuario.id });
-    if (!token) throw new Error('No se pudo generar el token');
+    if (!token) throw CustomError.internalServer('No se pudo generar el token');
 
     return { token, usuario: { id: usuario.id, correo: usuario.correo, nombre: usuario.nombre } };
   }

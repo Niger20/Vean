@@ -1,7 +1,7 @@
-import { BcryptAdapter } from '../../../config/bcrypt.adapter';
-import { JwtAdapter } from '../../../config/jwt.adapter';
-import { LoginUserDto } from '../../dtos/auth/login-user.dto';
-import { UsuarioRepository } from '../../repositories/usuario.repository';
+import { BcryptAdapter, JwtAdapter } from '../../../config';
+import { LoginUserDto } from '../../dtos/auth';
+import { CustomError } from '../../errors';
+import { UsuarioRepository } from '../../repositories';
 import { AuthResult } from './register-user';
 
 export interface LoginUserUseCase {
@@ -13,13 +13,13 @@ export class LoginUser implements LoginUserUseCase {
 
   async execute(dto: LoginUserDto): Promise<AuthResult> {
     const usuario = await this.usuarioRepository.findByCorreo(dto.correo);
-    if (!usuario) throw new Error('Correo o contrasena incorrectos');
+    if (!usuario) throw CustomError.unauthorized('Correo o contrasena incorrectos');
 
     const esValida = BcryptAdapter.compare(dto.password, usuario.passwordhash);
-    if (!esValida) throw new Error('Correo o contrasena incorrectos');
+    if (!esValida) throw CustomError.unauthorized('Correo o contrasena incorrectos');
 
     const token = await JwtAdapter.generateToken({ id: usuario.id });
-    if (!token) throw new Error('No se pudo generar el token');
+    if (!token) throw CustomError.internalServer('No se pudo generar el token');
 
     return { token, usuario: { id: usuario.id, correo: usuario.correo, nombre: usuario.nombre } };
   }

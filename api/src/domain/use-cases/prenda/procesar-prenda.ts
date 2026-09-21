@@ -1,9 +1,6 @@
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { CategoriaRepository } from '../../repositories/categoria.repository';
-import { ObjectStorage } from '../../services/object-storage';
-import { BackgroundRemover } from '../../services/background-remover';
-import { ImageProcessor } from '../../services/image-processor';
-import { AttributeExtractor } from '../../services/attribute-extractor';
+import { CustomError } from '../../errors';
+import { CategoriaRepository, PrendaRepository } from '../../repositories';
+import { AttributeExtractor, BackgroundRemover, ImageProcessor, ObjectStorage } from '../../services';
 
 export interface ProcesarPrendaUseCase {
   execute(prendaId: number): Promise<void>;
@@ -21,7 +18,7 @@ export class ProcesarPrenda implements ProcesarPrendaUseCase {
 
   async execute(prendaId: number): Promise<void> {
     const prenda = await this.prendaRepository.getByIdInterno(prendaId);
-    if (!prenda) throw new Error(`Prenda ${prendaId} no encontrada`);
+    if (!prenda) throw CustomError.notFound(`Prenda ${prendaId} no encontrada`);
 
     try {
       const original = await this.objectStorage.read(prenda.objectkeyoriginal);

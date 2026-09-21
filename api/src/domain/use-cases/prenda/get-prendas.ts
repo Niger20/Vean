@@ -1,5 +1,5 @@
-import { PrendaEntity } from '../../entitites/prenda.entity';
-import { PrendaRepository } from '../../repositories/prenda.repository';
+import { PrendaEntity } from '../../entitites';
+import { PrendaRepository } from '../../repositories';
 
 export interface GetPrendasUseCase {
   execute(usuarioid: number): Promise<PrendaEntity[]>;

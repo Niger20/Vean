@@ -1,4 +1,4 @@
-import { PrendaEntity } from '../../../entitites/prenda.entity';
+import { PrendaEntity } from '../../../entitites';
 import { Clima, Ocasion } from '../../../enums';
 
 export type Slot = 'top' | 'bottom' | 'abrigo' | 'calzado' | 'accesorio';

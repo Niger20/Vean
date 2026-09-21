@@ -1,6 +1,7 @@
-import { VetoParDto } from '../../dtos/preferencia/veto-par.dto';
-import { mismoVetoPar, PreferenciaEntity, VetoPar } from '../../entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
+import { VetoParDto } from '../../dtos/preferencia';
+import { PreferenciaEntity, VetoPar } from '../../entitites';
+import { PreferenciaRepository } from '../../repositories';
+import { mismoVetoPar } from './vetos';
 
 /** "Nunca combines estas dos prendas": filtro duro en generar-candidatos.ts, gana siempre sobre el puntaje. */
 export class AgregarVetoPar {

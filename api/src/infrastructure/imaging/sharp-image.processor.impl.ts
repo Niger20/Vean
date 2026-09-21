@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import { CutoutResult, ImageProcessor } from '../../domain/services/image-processor';
+import { CutoutResult, ImageProcessor } from '../../domain/services';
 
 const MARGEN_PORCENTAJE = 0.04;
 const THUMB_LADO_MAYOR = 320;

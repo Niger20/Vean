@@ -1,5 +1,5 @@
-import { CorregirAtributosProps, CrearPrendaProps, MarcarListoProps } from '../datasources/prenda.datasource';
-import { PrendaEntity } from '../entitites/prenda.entity';
+import { CorregirAtributosProps, CrearPrendaProps, MarcarListoProps } from '../datasources';
+import { PrendaEntity } from '../entitites';
 
 export abstract class PrendaRepository {
   abstract create(props: CrearPrendaProps): Promise<PrendaEntity>;

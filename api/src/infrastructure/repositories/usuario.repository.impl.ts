@@ -1,7 +1,7 @@
-import { UsuarioDatasource } from '../../domain/datasources/usuario.datasource';
-import { RegisterUserDto } from '../../domain/dtos/auth/register-user.dto';
-import { UsuarioEntity } from '../../domain/entitites/usuario.entity';
-import { UsuarioRepository } from '../../domain/repositories/usuario.repository';
+import { UsuarioDatasource } from '../../domain/datasources';
+import { RegisterUserDto } from '../../domain/dtos/auth';
+import { UsuarioEntity } from '../../domain/entitites';
+import { UsuarioRepository } from '../../domain/repositories';
 
 export class UsuarioRepositoryImpl extends UsuarioRepository {
   constructor(private readonly datasource: UsuarioDatasource) {

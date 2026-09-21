@@ -1,11 +1,7 @@
-import { PrendaEntity } from '../../entitites/prenda.entity';
-import { Pesos } from '../../entitites/preferencia.entity';
-import { CategoriaRepository } from '../../repositories/categoria.repository';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { generarCandidatos } from '../outfit/scoring/generar-candidatos';
-import { OutfitPuntuado, puntuarOutfit } from '../outfit/scoring/puntuar-outfit';
-import { Contexto, Slot } from '../outfit/scoring/tipos';
+import { Pesos, PrendaEntity } from '../../entitites';
+import { CustomError } from '../../errors';
+import { CategoriaRepository, PreferenciaRepository, PrendaRepository } from '../../repositories';
+import { Contexto, generarCandidatos, OutfitPuntuado, puntuarOutfit, Slot } from '../outfit/scoring';
 
 const SLOTS: Slot[] = ['top', 'bottom', 'abrigo', 'calzado', 'accesorio'];
 
@@ -66,12 +62,12 @@ export class GenerarParOnboarding {
     }
 
     if (prendasPorSlot.top.length === 0 || prendasPorSlot.bottom.length === 0) {
-      throw new Error('Necesitas al menos una prenda de arriba y una de abajo, listas, para el onboarding');
+      throw CustomError.badRequest('Necesitas al menos una prenda de arriba y una de abajo, listas, para el onboarding');
     }
 
     const candidatos = generarCandidatos(prendasPorSlot, CONTEXTO_ONBOARDING, { vetos: preferencia.paresvetados });
     if (candidatos.length < 2) {
-      throw new Error('Todavia no hay suficientes combinaciones distintas en tu closet para comparar');
+      throw CustomError.badRequest('Todavia no hay suficientes combinaciones distintas en tu closet para comparar');
     }
 
     const puntuados = candidatos.map((c) => puntuarOutfit(c, preferencia.pesos, CONTEXTO_ONBOARDING));

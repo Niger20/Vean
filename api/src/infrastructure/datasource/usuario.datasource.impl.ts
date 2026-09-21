@@ -1,7 +1,7 @@
 import { prisma } from '../../data/postgres';
-import { UsuarioDatasource } from '../../domain/datasources/usuario.datasource';
-import { RegisterUserDto } from '../../domain/dtos/auth/register-user.dto';
-import { UsuarioEntity } from '../../domain/entitites/usuario.entity';
+import { UsuarioDatasource } from '../../domain/datasources';
+import { RegisterUserDto } from '../../domain/dtos/auth';
+import { UsuarioEntity } from '../../domain/entitites';
 
 export class UsuarioDatasourceImpl extends UsuarioDatasource {
   async create(dto: RegisterUserDto, passwordhash: string): Promise<UsuarioEntity> {

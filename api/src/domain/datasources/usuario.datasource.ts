@@ -1,5 +1,5 @@
-import { RegisterUserDto } from '../dtos/auth/register-user.dto';
-import { UsuarioEntity } from '../entitites/usuario.entity';
+import { RegisterUserDto } from '../dtos/auth';
+import { UsuarioEntity } from '../entitites';
 
 export abstract class UsuarioDatasource {
   abstract create(dto: RegisterUserDto, passwordhash: string): Promise<UsuarioEntity>;

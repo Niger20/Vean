@@ -1,16 +1,14 @@
-import { OutfitEntity } from '../../entitites/outfit.entity';
-import { OutfitRepository } from '../../repositories/outfit.repository';
+import { OutfitEntity } from '../../entitites';
+import { OutfitRepository } from '../../repositories';
 
 export interface GetOutfitByIdUseCase {
-  execute(id: number, usuarioid: number): Promise<OutfitEntity>;
+  execute(id: number, usuarioid: number): Promise<OutfitEntity | null>;
 }
 
 export class GetOutfitById implements GetOutfitByIdUseCase {
   constructor(private readonly outfitRepository: OutfitRepository) {}
 
-  async execute(id: number, usuarioid: number): Promise<OutfitEntity> {
-    const outfit = await this.outfitRepository.getById(id, usuarioid);
-    if (!outfit) throw new Error('Outfit no encontrado');
-    return outfit;
+  execute(id: number, usuarioid: number): Promise<OutfitEntity | null> {
+    return this.outfitRepository.getById(id, usuarioid);
   }
 }

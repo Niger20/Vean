@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
-import { OutfitRepository } from '../../repositories/outfit.repository';
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { ObjectStorage } from '../../services/object-storage';
-import { OutfitRenderer, PrendaParaRenderizar } from '../../services/outfit-renderer';
+import { CustomError } from '../../errors';
+import { OutfitRepository, PrendaRepository } from '../../repositories';
+import { ObjectStorage, OutfitRenderer, PrendaParaRenderizar } from '../../services';
 
 const RENDERER_VERSION = 1;
 
@@ -20,7 +19,7 @@ export class RenderizarOutfit implements RenderizarOutfitUseCase {
 
   async execute(outfitId: number): Promise<void> {
     const outfit = await this.outfitRepository.getByIdInterno(outfitId);
-    if (!outfit) throw new Error(`Outfit ${outfitId} no encontrado`);
+    if (!outfit) throw CustomError.notFound(`Outfit ${outfitId} no encontrado`);
 
     const objectKey = await this.resolverObjectKey(outfit.usuarioid, outfit.items.map((i) => i.prendaid));
 

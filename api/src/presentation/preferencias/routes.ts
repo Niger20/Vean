@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import { CategoriaDatasourceImpl } from '../../infrastructure/datasource/categoria.datasource.impl';
-import { PreferenciaDatasourceImpl } from '../../infrastructure/datasource/preferencia.datasource.impl';
-import { PrendaDatasourceImpl } from '../../infrastructure/datasource/prenda.datasource.impl';
-import { objectStorage } from '../../infrastructure/factories/object-storage.factory';
-import { CategoriaRepositoryImpl } from '../../infrastructure/repositories/categoria.repository.impl';
-import { PreferenciaRepositoryImpl } from '../../infrastructure/repositories/preferencia.repository.impl';
-import { PrendaRepositoryImpl } from '../../infrastructure/repositories/prenda.repository.impl';
+import { CategoriaDatasourceImpl, PreferenciaDatasourceImpl, PrendaDatasourceImpl } from '../../infrastructure/datasource';
+import { objectStorage } from '../../infrastructure/factories';
+import {
+  CategoriaRepositoryImpl,
+  PreferenciaRepositoryImpl,
+  PrendaRepositoryImpl,
+} from '../../infrastructure/repositories';
 import { PreferenciasController } from './controller';
 
 export class PreferenciasRoutes {

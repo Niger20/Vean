@@ -1,8 +1,8 @@
 import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import type { Readable } from 'node:stream';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { ObjectStorage, UploadUrlResult } from '../../domain/services/object-storage';
-import { envs } from '../../config/envs';
+import { ObjectStorage, UploadUrlResult } from '../../domain/services';
+import { envs } from '../../config';
 
 const UPLOAD_URL_TTL_SECONDS = 5 * 60;
 const DOWNLOAD_URL_TTL_SECONDS = 15 * 60;

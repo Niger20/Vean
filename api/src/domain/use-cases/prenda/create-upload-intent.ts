@@ -1,8 +1,8 @@
 import { v7 as uuidv7 } from 'uuid';
-import { CreateUploadIntentDto } from '../../dtos/prenda/create-upload-intent.dto';
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { CategoriaRepository } from '../../repositories/categoria.repository';
-import { ObjectStorage } from '../../services/object-storage';
+import { CreateUploadIntentDto } from '../../dtos/prenda';
+import { CustomError } from '../../errors';
+import { CategoriaRepository, PrendaRepository } from '../../repositories';
+import { ObjectStorage } from '../../services';
 
 const EXTENSIONES: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -30,7 +30,7 @@ export class CreateUploadIntent implements CreateUploadIntentUseCase {
 
   async execute(dto: CreateUploadIntentDto): Promise<UploadIntentResult> {
     const existe = await this.categoriaRepository.subcategoriaExists(dto.subcategoriaid);
-    if (!existe) throw new Error('La subcategoria no existe');
+    if (!existe) throw CustomError.badRequest('La subcategoria no existe');
 
     const extension = EXTENSIONES[dto.contentType];
     const garmentId = uuidv7();

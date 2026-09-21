@@ -1,17 +1,16 @@
 import { Request, Response } from 'express';
-import { CreateUploadIntentDto } from '../../domain/dtos/prenda/create-upload-intent.dto';
-import { ConfirmPrendaDto } from '../../domain/dtos/prenda/confirm-prenda.dto';
-import { CorregirAtributosDto } from '../../domain/dtos/prenda/corregir-atributos.dto';
-import { PrendaEntity } from '../../domain/entitites/prenda.entity';
-import { PrendaRepository } from '../../domain/repositories/prenda.repository';
-import { CategoriaRepository } from '../../domain/repositories/categoria.repository';
-import { ObjectStorage } from '../../domain/services/object-storage';
-import { JobQueue } from '../../domain/services/job-queue';
-import { CreateUploadIntent } from '../../domain/use-cases/prenda/create-upload-intent';
-import { ConfirmPrendaUpload } from '../../domain/use-cases/prenda/confirm-prenda-upload';
-import { GetPrendas } from '../../domain/use-cases/prenda/get-prendas';
-import { EliminarPrenda } from '../../domain/use-cases/prenda/eliminar-prenda';
-import { CorregirAtributosPrenda } from '../../domain/use-cases/prenda/corregir-atributos-prenda';
+import { ConfirmPrendaDto, CorregirAtributosDto, CreateUploadIntentDto } from '../../domain/dtos/prenda';
+import { PrendaEntity } from '../../domain/entitites';
+import { CategoriaRepository, PrendaRepository } from '../../domain/repositories';
+import { JobQueue, ObjectStorage } from '../../domain/services';
+import {
+  ConfirmPrendaUpload,
+  CorregirAtributosPrenda,
+  CreateUploadIntent,
+  EliminarPrenda,
+  GetPrendas,
+} from '../../domain/use-cases/prenda';
+import { handleError } from '../shared';
 
 export class PrendasController {
   constructor(
@@ -34,7 +33,7 @@ export class PrendasController {
     new CreateUploadIntent(this.prendaRepository, this.categoriaRepository, this.objectStorage)
       .execute(dto!)
       .then((result) => res.status(201).json(result))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   confirmUpload = (req: Request, res: Response) => {
@@ -45,7 +44,7 @@ export class PrendasController {
       .execute(dto!)
       .then((prenda) => this.toResponse(prenda))
       .then((result) => res.json(result))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   getPrendas = (req: Request, res: Response) => {
@@ -53,7 +52,7 @@ export class PrendasController {
       .execute(req.body.user.id)
       .then((prendas) => Promise.all(prendas.map((p) => this.toResponse(p))))
       .then((result) => res.json({ prendas: result }))
-      .catch((err) => res.status(500).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   eliminarPrenda = (req: Request, res: Response) => {
@@ -63,7 +62,7 @@ export class PrendasController {
     new EliminarPrenda(this.prendaRepository, this.objectStorage)
       .execute(id, req.body.user.id)
       .then(() => res.status(204).end())
-      .catch((err) => res.status(404).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   corregirAtributos = (req: Request, res: Response) => {
@@ -77,6 +76,6 @@ export class PrendasController {
       .execute(id, req.body.user.id, dto!)
       .then((prenda) => this.toResponse(prenda))
       .then((result) => res.json(result))
-      .catch((err) => res.status(404).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 }

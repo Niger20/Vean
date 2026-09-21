@@ -1,4 +1,4 @@
-import { OutfitRepository } from '../../repositories/outfit.repository';
+import { OutfitRepository } from '../../repositories';
 
 export interface EliminarOutfitUseCase {
   execute(id: number, usuarioid: number): Promise<void>;

@@ -1,5 +1,5 @@
-import { CategoriaEntity } from '../../entitites/categoria.entity';
-import { CategoriaRepository } from '../../repositories/categoria.repository';
+import { CategoriaEntity } from '../../entitites';
+import { CategoriaRepository } from '../../repositories';
 
 export interface GetCategoriasUseCase {
   execute(): Promise<CategoriaEntity[]>;

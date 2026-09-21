@@ -1,12 +1,8 @@
 import { prisma } from '../../data/postgres';
-import {
-  CorregirAtributosProps,
-  CrearPrendaProps,
-  MarcarListoProps,
-  PrendaDatasource,
-} from '../../domain/datasources/prenda.datasource';
-import { PrendaEntity } from '../../domain/entitites/prenda.entity';
+import { CorregirAtributosProps, CrearPrendaProps, MarcarListoProps, PrendaDatasource } from '../../domain/datasources';
+import { PrendaEntity } from '../../domain/entitites';
 import { Clima, EstadoPrenda, Patron } from '../../domain/enums';
+import { CustomError } from '../../domain/errors';
 
 type PrendaRow = Awaited<ReturnType<typeof prisma.prenda.create>>;
 
@@ -89,7 +85,7 @@ export class PrendaDatasourceImpl extends PrendaDatasource {
 
   async corregirAtributos(id: number, props: CorregirAtributosProps): Promise<PrendaEntity> {
     const existente = await prisma.prenda.findFirst({ where: { id, eliminadaen: null } });
-    if (!existente) throw new Error('Prenda no encontrada');
+    if (!existente) throw CustomError.notFound('Prenda no encontrada');
 
     const origenPrevio = (existente.origenatributos as Record<string, string>) ?? {};
     const origenNuevo = { ...origenPrevio };
@@ -118,7 +114,7 @@ export class PrendaDatasourceImpl extends PrendaDatasource {
 
   async eliminar(id: number, usuarioid: number): Promise<PrendaEntity> {
     const existente = await prisma.prenda.findFirst({ where: { id, usuarioid, eliminadaen: null } });
-    if (!existente) throw new Error('Prenda no encontrada');
+    if (!existente) throw CustomError.notFound('Prenda no encontrada');
 
     const prenda = await prisma.prenda.update({ where: { id }, data: { eliminadaen: new Date() } });
     return this.toEntity(prenda);

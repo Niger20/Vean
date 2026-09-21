@@ -1,5 +1,5 @@
-import { BackgroundRemover } from '../../domain/services/background-remover';
-import { envs } from '../../config/envs';
+import { BackgroundRemover } from '../../domain/services';
+import { envs } from '../../config';
 
 export class HttpRembgRemover implements BackgroundRemover {
   readonly name = 'rembg';

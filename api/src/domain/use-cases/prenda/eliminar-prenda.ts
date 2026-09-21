@@ -1,5 +1,5 @@
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { ObjectStorage } from '../../services/object-storage';
+import { PrendaRepository } from '../../repositories';
+import { ObjectStorage } from '../../services';
 
 export interface EliminarPrendaUseCase {
   execute(id: number, usuarioid: number): Promise<void>;

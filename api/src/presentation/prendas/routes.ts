@@ -1,10 +1,8 @@
 import { Router } from 'express';
-import { PrendaDatasourceImpl } from '../../infrastructure/datasource/prenda.datasource.impl';
-import { PrendaRepositoryImpl } from '../../infrastructure/repositories/prenda.repository.impl';
-import { CategoriaDatasourceImpl } from '../../infrastructure/datasource/categoria.datasource.impl';
-import { CategoriaRepositoryImpl } from '../../infrastructure/repositories/categoria.repository.impl';
-import { objectStorage } from '../../infrastructure/factories/object-storage.factory';
-import { pgBossQueue } from '../../infrastructure/queue/pgboss.queue.impl';
+import { CategoriaDatasourceImpl, PrendaDatasourceImpl } from '../../infrastructure/datasource';
+import { objectStorage } from '../../infrastructure/factories';
+import { pgBossQueue } from '../../infrastructure/queue';
+import { CategoriaRepositoryImpl, PrendaRepositoryImpl } from '../../infrastructure/repositories';
 import { PrendasController } from './controller';
 
 export class PrendasRoutes {

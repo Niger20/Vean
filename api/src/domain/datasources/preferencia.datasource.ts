@@ -1,4 +1,5 @@
-import { ColorVetado, PerfilEstilo, Pesos, PreferenciaEntity, VetoPar } from '../entitites/preferencia.entity';
+import { PerfilEstilo } from '../enums';
+import { ColorVetado, Pesos, PreferenciaEntity, VetoPar } from '../entitites';
 
 export abstract class PreferenciaDatasource {
   /** Crea la fila con los pesos globales por defecto la primera vez que el usuario genera un outfit. */

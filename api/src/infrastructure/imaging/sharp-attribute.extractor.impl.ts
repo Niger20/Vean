@@ -1,6 +1,6 @@
 import sharp from 'sharp';
-import { AtributosExtraidos, AttributeExtractor } from '../../domain/services/attribute-extractor';
-import { LAB, RGB, distanciaLab, kmeansLab, rgbToHsl, rgbToLab } from '../../domain/utils/color-math';
+import { AtributosExtraidos, AttributeExtractor } from '../../domain/services';
+import { LAB, RGB, distanciaLab, kmeansLab, rgbToHsl, rgbToLab } from '../../domain/utils';
 import { detectarPatron } from './pattern-detector';
 
 const ALFA_OPACO = 200;

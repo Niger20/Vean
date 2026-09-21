@@ -1,6 +1,7 @@
-import { EstablecerPerfilDto } from '../../dtos/preferencia/establecer-perfil.dto';
-import { combinarPresets, PreferenciaEntity } from '../../entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
+import { EstablecerPerfilDto } from '../../dtos/preferencia';
+import { PreferenciaEntity } from '../../entitites';
+import { PreferenciaRepository } from '../../repositories';
+import { combinarPresets } from './pesos';
 
 export class EstablecerPerfil {
   constructor(private readonly preferenciaRepository: PreferenciaRepository) {}

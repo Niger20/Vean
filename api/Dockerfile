@@ -21,7 +21,8 @@ RUN npm ci --omit=dev
 COPY --from=api-build /api/dist ./dist
 COPY --from=api-build /api/node_modules/.prisma ./node_modules/.prisma
 COPY --from=api-build /api/prisma ./prisma
+COPY --from=api-build /api/prisma.config.ts ./prisma.config.ts
 COPY --from=app-build /app/dist ./public
 
 EXPOSE 3000
-CMD ["node", "dist/app.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/app.js"]

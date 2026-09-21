@@ -1,6 +1,7 @@
-import { VetoParDto } from '../../dtos/preferencia/veto-par.dto';
-import { mismoVetoPar, PreferenciaEntity } from '../../entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
+import { VetoParDto } from '../../dtos/preferencia';
+import { PreferenciaEntity } from '../../entitites';
+import { PreferenciaRepository } from '../../repositories';
+import { mismoVetoPar } from './vetos';
 
 export class QuitarVetoPar {
   constructor(private readonly preferenciaRepository: PreferenciaRepository) {}

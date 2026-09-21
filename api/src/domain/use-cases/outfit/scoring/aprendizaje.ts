@@ -1,5 +1,6 @@
-import { clipYRenormalizar, Pesos } from '../../../entitites/preferencia.entity';
+import { Pesos } from '../../../entitites';
 import { SenalFeedback } from '../../../enums';
+import { clipYRenormalizar } from '../../preferencia/pesos';
 
 interface SenalAprendizaje {
   y: 1 | -1;

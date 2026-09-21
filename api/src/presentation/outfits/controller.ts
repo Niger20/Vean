@@ -1,18 +1,17 @@
 import { Request, Response } from 'express';
-import { GenerateOutfitsDto } from '../../domain/dtos/outfit/generate-outfits.dto';
-import { RegistrarFeedbackDto } from '../../domain/dtos/outfit/registrar-feedback.dto';
-import { OutfitEntity } from '../../domain/entitites/outfit.entity';
-import { CategoriaRepository } from '../../domain/repositories/categoria.repository';
-import { OutfitRepository } from '../../domain/repositories/outfit.repository';
-import { PreferenciaRepository } from '../../domain/repositories/preferencia.repository';
-import { PrendaRepository } from '../../domain/repositories/prenda.repository';
-import { ObjectStorage } from '../../domain/services/object-storage';
-import { JobQueue } from '../../domain/services/job-queue';
-import { EliminarOutfit } from '../../domain/use-cases/outfit/eliminar-outfit';
-import { GenerateOutfits } from '../../domain/use-cases/outfit/generate-outfits';
-import { GetOutfits } from '../../domain/use-cases/outfit/get-outfits';
-import { GetOutfitById } from '../../domain/use-cases/outfit/get-outfit-by-id';
-import { RegistrarFeedback } from '../../domain/use-cases/outfit/registrar-feedback';
+import { GenerateOutfitsDto, RegistrarFeedbackDto } from '../../domain/dtos/outfit';
+import { OutfitEntity } from '../../domain/entitites';
+import { CustomError } from '../../domain/errors';
+import { CategoriaRepository, OutfitRepository, PreferenciaRepository, PrendaRepository } from '../../domain/repositories';
+import { JobQueue, ObjectStorage } from '../../domain/services';
+import {
+  EliminarOutfit,
+  GenerateOutfits,
+  GetOutfitById,
+  GetOutfits,
+  RegistrarFeedback,
+} from '../../domain/use-cases/outfit';
+import { handleError } from '../shared';
 
 export class OutfitsController {
   constructor(
@@ -56,7 +55,7 @@ export class OutfitsController {
       .execute(dto!)
       .then((outfits) => Promise.all(outfits.map((o) => this.toResponse(o))))
       .then((result) => res.status(201).json({ outfits: result }))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   getOutfits = (req: Request, res: Response) => {
@@ -64,7 +63,7 @@ export class OutfitsController {
       .execute(req.body.user.id)
       .then((outfits) => Promise.all(outfits.map((o) => this.toResponse(o))))
       .then((result) => res.json({ outfits: result }))
-      .catch((err) => res.status(500).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   getOutfitsGuardados = (req: Request, res: Response) => {
@@ -72,7 +71,7 @@ export class OutfitsController {
       .getGuardados(req.body.user.id)
       .then((outfits) => Promise.all(outfits.map((o) => this.toResponse(o))))
       .then((result) => res.json({ outfits: result }))
-      .catch((err) => res.status(500).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   getOutfitById = (req: Request, res: Response) => {
@@ -81,9 +80,12 @@ export class OutfitsController {
 
     new GetOutfitById(this.outfitRepository)
       .execute(id, req.body.user.id)
-      .then((outfit) => this.toResponse(outfit))
+      .then((outfit) => {
+        if (!outfit) throw CustomError.notFound('Outfit no encontrado');
+        return this.toResponse(outfit);
+      })
       .then((result) => res.json(result))
-      .catch((err) => res.status(404).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   registrarFeedback = (req: Request, res: Response) => {
@@ -96,7 +98,7 @@ export class OutfitsController {
     new RegistrarFeedback(this.outfitRepository, this.preferenciaRepository, this.prendaRepository)
       .execute(id, req.body.user.id, dto!)
       .then(() => res.status(204).end())
-      .catch((err) => res.status(404).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   eliminarOutfit = (req: Request, res: Response) => {
@@ -106,6 +108,6 @@ export class OutfitsController {
     new EliminarOutfit(this.outfitRepository)
       .execute(id, req.body.user.id)
       .then(() => res.status(204).end())
-      .catch((err) => res.status(404).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 }

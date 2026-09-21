@@ -1,5 +1,5 @@
-import { OutfitEntity } from '../../entitites/outfit.entity';
-import { OutfitRepository } from '../../repositories/outfit.repository';
+import { OutfitEntity } from '../../entitites';
+import { OutfitRepository } from '../../repositories';
 
 export interface GetOutfitsUseCase {
   execute(usuarioid: number): Promise<OutfitEntity[]>;

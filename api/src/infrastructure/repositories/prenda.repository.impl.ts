@@ -1,11 +1,6 @@
-import {
-  CorregirAtributosProps,
-  CrearPrendaProps,
-  MarcarListoProps,
-  PrendaDatasource,
-} from '../../domain/datasources/prenda.datasource';
-import { PrendaEntity } from '../../domain/entitites/prenda.entity';
-import { PrendaRepository } from '../../domain/repositories/prenda.repository';
+import { CorregirAtributosProps, CrearPrendaProps, MarcarListoProps, PrendaDatasource } from '../../domain/datasources';
+import { PrendaEntity } from '../../domain/entitites';
+import { PrendaRepository } from '../../domain/repositories';
 
 export class PrendaRepositoryImpl extends PrendaRepository {
   constructor(private readonly datasource: PrendaDatasource) {

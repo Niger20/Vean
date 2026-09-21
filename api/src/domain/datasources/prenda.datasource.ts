@@ -1,4 +1,4 @@
-import { PrendaEntity } from '../entitites/prenda.entity';
+import { PrendaEntity } from '../entitites';
 import { Clima, Patron } from '../enums';
 
 export interface CrearPrendaProps {

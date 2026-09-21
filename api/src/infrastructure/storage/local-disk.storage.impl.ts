@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { ObjectStorage, UploadUrlResult } from '../../domain/services/object-storage';
+import { ObjectStorage, UploadUrlResult } from '../../domain/services';
 
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads');
 

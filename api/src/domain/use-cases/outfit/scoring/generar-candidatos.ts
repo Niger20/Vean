@@ -1,4 +1,4 @@
-import { PrendaEntity } from '../../../entitites/prenda.entity';
+import { PrendaEntity } from '../../../entitites';
 import { OCASION_FORMALIDAD } from './reglas';
 import { CandidatoOutfit, Contexto, Slot } from './tipos';
 

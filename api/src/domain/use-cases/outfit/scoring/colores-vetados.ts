@@ -1,5 +1,4 @@
-import { ColorVetado } from '../../../entitites/preferencia.entity';
-import { PrendaEntity } from '../../../entitites/prenda.entity';
+import { ColorVetado, PrendaEntity } from '../../../entitites';
 import { distanciaMatiz } from './color';
 
 const UMBRAL_VETO = 3;

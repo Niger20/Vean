@@ -1,5 +1,5 @@
-import { PreferenciaEntity } from '../../entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
+import { PreferenciaEntity } from '../../entitites';
+import { PreferenciaRepository } from '../../repositories';
 
 export class GetPreferencia {
   constructor(private readonly preferenciaRepository: PreferenciaRepository) {}

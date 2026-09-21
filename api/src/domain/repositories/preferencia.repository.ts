@@ -1,4 +1,5 @@
-import { ColorVetado, PerfilEstilo, Pesos, PreferenciaEntity, VetoPar } from '../entitites/preferencia.entity';
+import { PerfilEstilo } from '../enums';
+import { ColorVetado, Pesos, PreferenciaEntity, VetoPar } from '../entitites';
 
 export abstract class PreferenciaRepository {
   abstract getOrCrear(usuarioid: number): Promise<PreferenciaEntity>;

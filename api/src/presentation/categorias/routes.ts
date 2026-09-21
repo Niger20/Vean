@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { CategoriaDatasourceImpl } from '../../infrastructure/datasource/categoria.datasource.impl';
-import { CategoriaRepositoryImpl } from '../../infrastructure/repositories/categoria.repository.impl';
+import { CategoriaDatasourceImpl } from '../../infrastructure/datasource';
+import { CategoriaRepositoryImpl } from '../../infrastructure/repositories';
 import { CategoriasController } from './controller';
 
 export class CategoriasRoutes {

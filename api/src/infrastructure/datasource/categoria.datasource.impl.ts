@@ -1,6 +1,6 @@
 import { prisma } from '../../data/postgres';
-import { CategoriaDatasource } from '../../domain/datasources/categoria.datasource';
-import { CategoriaEntity, SubcategoriaEntity } from '../../domain/entitites/categoria.entity';
+import { CategoriaDatasource } from '../../domain/datasources';
+import { CategoriaEntity, SubcategoriaEntity } from '../../domain/entitites';
 import { Clima } from '../../domain/enums';
 
 export class CategoriaDatasourceImpl extends CategoriaDatasource {

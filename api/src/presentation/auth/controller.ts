@@ -1,9 +1,8 @@
 import { Request, Response } from 'express';
-import { RegisterUserDto } from '../../domain/dtos/auth/register-user.dto';
-import { LoginUserDto } from '../../domain/dtos/auth/login-user.dto';
-import { UsuarioRepository } from '../../domain/repositories/usuario.repository';
-import { RegisterUser } from '../../domain/use-cases/auth/register-user';
-import { LoginUser } from '../../domain/use-cases/auth/login-user';
+import { LoginUserDto, RegisterUserDto } from '../../domain/dtos/auth';
+import { UsuarioRepository } from '../../domain/repositories';
+import { LoginUser, RegisterUser } from '../../domain/use-cases/auth';
+import { handleError } from '../shared';
 
 export class AuthController {
   constructor(private readonly usuarioRepository: UsuarioRepository) {}
@@ -15,7 +14,7 @@ export class AuthController {
     new RegisterUser(this.usuarioRepository)
       .execute(dto!)
       .then((result) => res.status(201).json(result))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 
   login = (req: Request, res: Response) => {
@@ -25,6 +24,6 @@ export class AuthController {
     new LoginUser(this.usuarioRepository)
       .execute(dto!)
       .then((result) => res.json(result))
-      .catch((err) => res.status(401).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 }

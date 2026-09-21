@@ -1,5 +1,4 @@
-import { Pesos } from '../entitites/preferencia.entity';
-import { OutfitEntity } from '../entitites/outfit.entity';
+import { OutfitEntity, Pesos } from '../entitites';
 import { Clima, Ocasion, SenalFeedback } from '../enums';
 
 export interface CrearOutfitProps {

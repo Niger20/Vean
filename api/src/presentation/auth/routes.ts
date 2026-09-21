@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { UsuarioDatasourceImpl } from '../../infrastructure/datasource/usuario.datasource.impl';
-import { UsuarioRepositoryImpl } from '../../infrastructure/repositories/usuario.repository.impl';
+import { UsuarioDatasourceImpl } from '../../infrastructure/datasource';
+import { UsuarioRepositoryImpl } from '../../infrastructure/repositories';
 import { AuthController } from './controller';
 
 export class AuthRoutes {

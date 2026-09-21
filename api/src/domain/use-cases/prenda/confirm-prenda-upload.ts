@@ -1,7 +1,8 @@
-import { ConfirmPrendaDto } from '../../dtos/prenda/confirm-prenda.dto';
-import { PrendaEntity } from '../../entitites/prenda.entity';
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { JobQueue } from '../../services/job-queue';
+import { ConfirmPrendaDto } from '../../dtos/prenda';
+import { PrendaEntity } from '../../entitites';
+import { CustomError } from '../../errors';
+import { PrendaRepository } from '../../repositories';
+import { JobQueue } from '../../services';
 
 export interface ConfirmPrendaUploadUseCase {
   execute(dto: ConfirmPrendaDto): Promise<PrendaEntity>;
@@ -15,7 +16,7 @@ export class ConfirmPrendaUpload implements ConfirmPrendaUploadUseCase {
 
   async execute(dto: ConfirmPrendaDto): Promise<PrendaEntity> {
     const prenda = await this.prendaRepository.getById(dto.prendaid, dto.usuarioid);
-    if (!prenda) throw new Error('Prenda no encontrada');
+    if (!prenda) throw CustomError.notFound('Prenda no encontrada');
 
     const actualizada = await this.prendaRepository.marcarProcesando(prenda.id);
 

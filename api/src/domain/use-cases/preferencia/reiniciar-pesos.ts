@@ -1,5 +1,6 @@
-import { combinarPresets, PreferenciaEntity } from '../../entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
+import { PreferenciaEntity } from '../../entitites';
+import { PreferenciaRepository } from '../../repositories';
+import { combinarPresets } from './pesos';
 
 /** Vuelve al preset del perfil de estilo elegido en el onboarding (o "casual" si nunca se eligio ninguno). */
 export class ReiniciarPesos {

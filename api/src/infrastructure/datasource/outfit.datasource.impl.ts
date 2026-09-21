@@ -1,8 +1,8 @@
 import { prisma } from '../../data/postgres';
-import { CrearOutfitProps, OutfitDatasource } from '../../domain/datasources/outfit.datasource';
-import { OutfitEntity } from '../../domain/entitites/outfit.entity';
-import { Pesos } from '../../domain/entitites/preferencia.entity';
+import { CrearOutfitProps, OutfitDatasource } from '../../domain/datasources';
+import { OutfitEntity, Pesos } from '../../domain/entitites';
 import { Clima, Ocasion, SenalFeedback } from '../../domain/enums';
+import { CustomError } from '../../domain/errors';
 
 type OutfitRow = Awaited<ReturnType<typeof prisma.outfit.findFirstOrThrow>> & {
   items: { prendaid: number; slot: string }[];
@@ -61,7 +61,7 @@ export class OutfitDatasourceImpl extends OutfitDatasource {
 
   async registrarFeedback(outfitid: number, usuarioid: number, senal: SenalFeedback): Promise<void> {
     const outfit = await prisma.outfit.findFirst({ where: { id: outfitid, usuarioid }, include: { items: true } });
-    if (!outfit) throw new Error('Outfit no encontrado');
+    if (!outfit) throw CustomError.notFound('Outfit no encontrado');
 
     await prisma.$transaction([
       prisma.outfitFeedback.create({ data: { usuarioid, outfitid, senal } }),
@@ -85,7 +85,7 @@ export class OutfitDatasourceImpl extends OutfitDatasource {
 
   async eliminar(id: number, usuarioid: number): Promise<void> {
     const outfit = await prisma.outfit.findFirst({ where: { id, usuarioid } });
-    if (!outfit) throw new Error('Outfit no encontrado');
+    if (!outfit) throw CustomError.notFound('Outfit no encontrado');
 
     // No se borra el composite de R2: la clave es un hash de las prendas y
     // puede estar compartida con otro outfit que reuse la misma combinacion.

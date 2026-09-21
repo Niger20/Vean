@@ -1,6 +1,6 @@
-import { UsuarioDatasourceImpl } from '../datasource/usuario.datasource.impl';
-import { UsuarioRepositoryImpl } from '../repositories/usuario.repository.impl';
-import { AuthMiddleware } from '../middlewares/auth.middleware';
+import { UsuarioDatasourceImpl } from '../datasource';
+import { UsuarioRepositoryImpl } from '../repositories';
+import { AuthMiddleware } from '../middlewares';
 
 const usuarioRepository = new UsuarioRepositoryImpl(new UsuarioDatasourceImpl());
 

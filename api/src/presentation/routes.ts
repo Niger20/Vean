@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { authMiddleware } from '../infrastructure/factories/auth.middleware.factory';
-import { envs } from '../config/envs';
+import { authMiddleware } from '../infrastructure/factories';
+import { envs } from '../config';
 import { AuthRoutes } from './auth/routes';
 import { CategoriasRoutes } from './categorias/routes';
 import { OutfitsRoutes } from './outfits/routes';

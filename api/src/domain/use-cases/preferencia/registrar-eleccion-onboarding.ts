@@ -1,6 +1,6 @@
-import { ElegirOnboardingDto } from '../../dtos/preferencia/elegir-onboarding.dto';
-import { PreferenciaEntity } from '../../entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
+import { ElegirOnboardingDto } from '../../dtos/preferencia';
+import { PreferenciaEntity } from '../../entitites';
+import { PreferenciaRepository } from '../../repositories';
 import { actualizarPesos } from '../outfit/scoring/aprendizaje';
 
 /** Cada eleccion del par A/B mueve los pesos como si el outfit ganador hubiera recibido un LIKE. */

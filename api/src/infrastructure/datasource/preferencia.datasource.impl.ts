@@ -1,13 +1,8 @@
 import { prisma } from '../../data/postgres';
-import { PreferenciaDatasource } from '../../domain/datasources/preferencia.datasource';
-import {
-  ColorVetado,
-  PerfilEstilo,
-  PESOS_DEFECTO,
-  Pesos,
-  PreferenciaEntity,
-  VetoPar,
-} from '../../domain/entitites/preferencia.entity';
+import { PreferenciaDatasource } from '../../domain/datasources';
+import { ColorVetado, Pesos, PreferenciaEntity, VetoPar } from '../../domain/entitites';
+import { PerfilEstilo } from '../../domain/enums';
+import { PESOS_DEFECTO } from '../../domain/use-cases/preferencia';
 
 type PreferenciaRow = Awaited<ReturnType<typeof prisma.preferencia.create>>;
 

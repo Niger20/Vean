@@ -20,6 +20,11 @@ const baseEnvSchema = z.object({
   RENDERER: z.enum(['flatlay', 'generative']).default('flatlay'),
   QUEUE_DRIVER: z.enum(['pgboss', 'bullmq']).default('pgboss'),
 
+  // "*" permite cualquier origen (comodo en desarrollo). En produccion, una
+  // lista separada por comas de los dominios permitidos, ej:
+  // "https://vean.app,https://www.vean.app"
+  CORS_ORIGIN: z.string().default('*'),
+
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
 });
 

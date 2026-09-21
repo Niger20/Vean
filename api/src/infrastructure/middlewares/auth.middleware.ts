@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
-import { JwtAdapter, JwtPayload } from '../../config/jwt.adapter';
-import { UsuarioRepository } from '../../domain/repositories/usuario.repository';
+import { JwtAdapter, JwtPayload } from '../../config';
+import { UsuarioRepository } from '../../domain/repositories';
 
 export class AuthMiddleware {
   constructor(private readonly usuarioRepository: UsuarioRepository) {}

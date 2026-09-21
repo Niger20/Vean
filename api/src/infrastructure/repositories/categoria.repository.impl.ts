@@ -1,6 +1,6 @@
-import { CategoriaDatasource } from '../../domain/datasources/categoria.datasource';
-import { CategoriaEntity } from '../../domain/entitites/categoria.entity';
-import { CategoriaRepository } from '../../domain/repositories/categoria.repository';
+import { CategoriaDatasource } from '../../domain/datasources';
+import { CategoriaEntity } from '../../domain/entitites';
+import { CategoriaRepository } from '../../domain/repositories';
 
 export class CategoriaRepositoryImpl extends CategoriaRepository {
   constructor(private readonly datasource: CategoriaDatasource) {

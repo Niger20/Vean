@@ -1,12 +1,9 @@
-import { GenerateOutfitsDto } from '../../dtos/outfit/generate-outfits.dto';
-import { OutfitEntity } from '../../entitites/outfit.entity';
-import { PESOS_DEFECTO } from '../../entitites/preferencia.entity';
-import { PrendaEntity } from '../../entitites/prenda.entity';
-import { CategoriaRepository } from '../../repositories/categoria.repository';
-import { OutfitRepository } from '../../repositories/outfit.repository';
-import { PreferenciaRepository } from '../../repositories/preferencia.repository';
-import { PrendaRepository } from '../../repositories/prenda.repository';
-import { JobQueue } from '../../services/job-queue';
+import { GenerateOutfitsDto } from '../../dtos/outfit';
+import { OutfitEntity, PrendaEntity } from '../../entitites';
+import { CustomError } from '../../errors';
+import { CategoriaRepository, OutfitRepository, PreferenciaRepository, PrendaRepository } from '../../repositories';
+import { JobQueue } from '../../services';
+import { PESOS_DEFECTO } from '../preferencia/pesos';
 import { penalizarColoresVetados } from './scoring/colores-vetados';
 import { diversificar } from './scoring/diversificar';
 import { generarCandidatos } from './scoring/generar-candidatos';
@@ -52,13 +49,13 @@ export class GenerateOutfits implements GenerateOutfitsUseCase {
     }
 
     if (prendasPorSlot.top.length === 0 || prendasPorSlot.bottom.length === 0) {
-      throw new Error('Necesitas al menos una prenda de arriba y una de abajo, listas, para generar outfits');
+      throw CustomError.badRequest('Necesitas al menos una prenda de arriba y una de abajo, listas, para generar outfits');
     }
 
     const anclas: Partial<Record<Slot, PrendaEntity>> = {};
     for (const prendaId of dto.prendasAncladas) {
       const prenda = prendas.find((p) => p.id === prendaId);
-      if (!prenda) throw new Error(`La prenda ${prendaId} no existe, no es tuya o no esta lista`);
+      if (!prenda) throw CustomError.badRequest(`La prenda ${prendaId} no existe, no es tuya o no esta lista`);
       const slot = slotPorSubcategoria.get(prenda.subcategoriaid);
       if (slot) anclas[slot] = prenda; // si hay dos ancladas en el mismo slot, gana la ultima
     }
@@ -71,7 +68,7 @@ export class GenerateOutfits implements GenerateOutfitsUseCase {
     });
 
     if (candidatos.length === 0) {
-      throw new Error('No se encontraron combinaciones validas con esas prendas para esa ocasion y clima');
+      throw CustomError.badRequest('No se encontraron combinaciones validas con esas prendas para esa ocasion y clima');
     }
 
     const puntuar = (c: CandidatoOutfit, pesos = preferencia.pesos): OutfitPuntuado => {

@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
-import { CategoriaRepository } from '../../domain/repositories/categoria.repository';
+import { CategoriaRepository } from '../../domain/repositories';
 import { GetCategorias } from '../../domain/use-cases/categoria/get-categorias';
+import { handleError } from '../shared';
 
 export class CategoriasController {
   constructor(private readonly categoriaRepository: CategoriaRepository) {}
@@ -9,6 +10,6 @@ export class CategoriasController {
     new GetCategorias(this.categoriaRepository)
       .execute()
       .then((categorias) => res.json({ categorias }))
-      .catch((err) => res.status(500).json({ error: err.message }));
+      .catch((err) => handleError(err, res));
   };
 }

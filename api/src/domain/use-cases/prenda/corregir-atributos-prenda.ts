@@ -1,6 +1,7 @@
-import { CorregirAtributosDto } from '../../dtos/prenda/corregir-atributos.dto';
-import { PrendaEntity } from '../../entitites/prenda.entity';
-import { PrendaRepository } from '../../repositories/prenda.repository';
+import { CorregirAtributosDto } from '../../dtos/prenda';
+import { PrendaEntity } from '../../entitites';
+import { CustomError } from '../../errors';
+import { PrendaRepository } from '../../repositories';
 
 export interface CorregirAtributosPrendaUseCase {
   execute(id: number, usuarioid: number, dto: CorregirAtributosDto): Promise<PrendaEntity>;
@@ -11,7 +12,7 @@ export class CorregirAtributosPrenda implements CorregirAtributosPrendaUseCase {
 
   async execute(id: number, usuarioid: number, dto: CorregirAtributosDto): Promise<PrendaEntity> {
     const prenda = await this.prendaRepository.getById(id, usuarioid);
-    if (!prenda) throw new Error('Prenda no encontrada');
+    if (!prenda) throw CustomError.notFound('Prenda no encontrada');
 
     return this.prendaRepository.corregirAtributos(id, {
       formalidad: dto.formalidad,

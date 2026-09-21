@@ -1,6 +1,7 @@
-import { PreferenciaDatasource } from '../../domain/datasources/preferencia.datasource';
-import { ColorVetado, PerfilEstilo, Pesos, PreferenciaEntity, VetoPar } from '../../domain/entitites/preferencia.entity';
-import { PreferenciaRepository } from '../../domain/repositories/preferencia.repository';
+import { PreferenciaDatasource } from '../../domain/datasources';
+import { ColorVetado, Pesos, PreferenciaEntity, VetoPar } from '../../domain/entitites';
+import { PerfilEstilo } from '../../domain/enums';
+import { PreferenciaRepository } from '../../domain/repositories';
 
 export class PreferenciaRepositoryImpl extends PreferenciaRepository {
   constructor(private readonly datasource: PreferenciaDatasource) {

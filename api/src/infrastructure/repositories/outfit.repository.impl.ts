@@ -1,7 +1,7 @@
-import { CrearOutfitProps, OutfitDatasource } from '../../domain/datasources/outfit.datasource';
-import { OutfitEntity } from '../../domain/entitites/outfit.entity';
+import { CrearOutfitProps, OutfitDatasource } from '../../domain/datasources';
+import { OutfitEntity } from '../../domain/entitites';
 import { SenalFeedback } from '../../domain/enums';
-import { OutfitRepository } from '../../domain/repositories/outfit.repository';
+import { OutfitRepository } from '../../domain/repositories';
 
 export class OutfitRepositoryImpl extends OutfitRepository {
   constructor(private readonly datasource: OutfitDatasource) {
