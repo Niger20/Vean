@@ -1,7 +1,22 @@
 import helmet from 'helmet';
+import { envs } from './envs';
 
 export class HelmetAdapter {
   static get middleware() {
-    return helmet();
+    return helmet({
+      contentSecurityPolicy: {
+        directives: {
+          ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+          'img-src': [
+            "'self'",
+            'data:',
+            // El modal de subida previsualiza el archivo local con URL.createObjectURL.
+            'blob:',
+            // Las imagenes de prendas/outfits se sirven desde URLs firmadas de R2.
+            ...(envs.R2_ENDPOINT ? [envs.R2_ENDPOINT] : []),
+          ],
+        },
+      },
+    });
   }
 }
