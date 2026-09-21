@@ -15,6 +15,11 @@ export class HelmetAdapter {
             // Las imagenes de prendas/outfits se sirven desde URLs firmadas de R2.
             ...(envs.R2_ENDPOINT ? [envs.R2_ENDPOINT] : []),
           ],
+          'connect-src': [
+            "'self'",
+            // El navegador sube el archivo directo a R2 con la URL firmada (PUT).
+            ...(envs.R2_ENDPOINT ? [envs.R2_ENDPOINT] : []),
+          ],
         },
       },
     });
